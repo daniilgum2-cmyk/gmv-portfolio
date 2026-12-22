@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'sha256-TDKtswQ7O6KFaUaLnSWBje+laUDvX0xr05oTyfNPORA='; style-src 'sha256-m2euVv1ebIf7swvTUMxABzhsPIYBboh1ArvthdEDLGw='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Даниил Гумеров · Видеомонтаж и моушн-дизайн</title>
+<style>
+*{box-sizing:border-box}
+:root{--orange:#ff5424;--line:#d6d5d1;--ink:#171715}
+body{margin:0 auto;width:min(90%,1440px);background:#f7f7f4;color:var(--ink);font:16px Arial,sans-serif}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{border:0;padding:0;background:none;text-align:left}
+a:hover{color:#c03d14}
+:focus-visible{outline:3px solid #2873ff;outline-offset:4px}
+header,footer,nav,.logo,.pdf,.cta,.row,.meta,.caption,.bar{display:flex;align-items:center}
+header,footer,.row,.meta,.caption,.bar{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.logo{font-size:19px;letter-spacing:-.9px;font-weight:900;gap:10px}
+.logo svg{width:39px;fill:var(--orange)}
+nav{gap:36px;font-size:15px;font-weight:500}
+.pdf{gap:14px;padding:12px 18px;border:1px solid #bdbdb8;border-radius:40px;font-size:14px;font-weight:600}
+.pdf svg{width:15px}
+.hero{display:grid;grid-template-columns:43% 57%;align-items:center;padding:clamp(40px,4.5vw,80px) 0}
+.mono,.duration,.num{font:12px 'Courier New',monospace;letter-spacing:.04em}
+.mono{display:flex;gap:9px;align-items:center;text-transform:uppercase;font-weight:bold}
+.mono:before{content:'';width:9px;height:9px;background:var(--orange);border-radius:50%}
+h1,h2,p{margin:0}
+h1{font-size:min(7.4vw,119px);line-height:.91;letter-spacing:-.073em;margin: .24em 0 .26em -.045em}
+p{font-size:clamp(16px,1.5vw,24px);letter-spacing:-.035em;color:#50504e}
+.cta{margin-top:clamp(24px,2.5vw,44px);font-weight:bold;gap:14px;background:var(--ink);color:white;padding:19px 24px;border-radius:40px;letter-spacing:-.02em}
+.cta:hover{background:#333}
+.tri{display:block;width:15px;height:17px;clip-path:polygon(0 0,100% 50%,0 100%);background:var(--orange)}
+.cta .duration{padding-left:14px;border-left:1px solid #666;color:#ddd}
+.screen,.thumb{aspect-ratio:16/9;width:100%;overflow:hidden;position:relative;display:block;background:#141414;color:white;border-radius:14px}
+.screen{border-radius:22px}
+.screen img,.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.screen:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 54%,#101012 63%,#101012 100%)}
+.disk{position:absolute;top:50%;left:77%;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--orange);z-index:1;transition:scale .2s;transform-origin:0 0}
+.disk i{background:white;width:26%;height:31%;margin-left:6%}
+.meta{position:absolute;bottom:0;left:0;width:100%;z-index:1;padding:0 5% 4%;gap:4%}
+.track{flex:1;height:3px;background:#ffffff44}
+.track:before{display:block;content:"";width:12%;height:3px;background:var(--orange)}
+section{border-top:1px solid var(--line);padding:36px 0 56px}
+.row{margin-bottom:26px}
+h2{font-size:clamp(32px,3.3vw,56px);letter-spacing:-.06em}
+sup{vertical-align:top;font:14px monospace;letter-spacing:0;margin-left:10px;color:#686864}
+.row .mono{color:#686864}
+.row .mono:before{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 1.6vw}
+.grid button{min-width:0}
+.thumb{box-shadow:inset 0 0 0 1px #0001}
+.badge{position:absolute;bottom:12px;right:12px;border-radius:6px;padding:7px 9px;background:#101010e6;display:flex;align-items:center;gap:7px}
+.badge .tri{width:9px;height:11px;background:white}
+.caption{margin-top:15px;font-size:clamp(20px,1.75vw,30px);font-weight:bold;letter-spacing:-.04em;gap:10px}
+.num{color:#62625e;font-size:13px;margin-right:auto}
+.note{display:block;margin-top:6px;color:#61615f;font-size:14px}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+dialog{padding:0;border:none;background:transparent;color:white;width:min(94vw,140vh,1500px);max-height:98dvh;max-width:none;margin:auto}
+dialog::backdrop{background:#090909f5}
+.bar{gap:10px;padding:8px 0;font-weight:bold}
+.bar strong{margin-right:auto}
+.bar button{font-size:22px;width:42px;height:42px;text-align:center;border-radius:50%;background:#333;flex-shrink:0}
+.bar button:hover{background:#555}
+video,dialog img{width:100%;max-height:calc(96dvh - 72px);object-fit:contain;display:block;background:#000}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+@media(hover:hover){button:hover .thumb img{transform:scale(1.035)}.screen:hover .disk{scale:1.09}}
+@media(max-width:950px){.hero{grid-template-columns:45% 55%}.cta{padding:15px 18px;font-size:14px}.grid{grid-template-columns:repeat(2,1fr);gap:28px 18px}nav{gap:18px}}
+@media(max-width:760px){
+header{height:70px}.logo{font-size:16px;gap:6px}.logo svg{width:30px}nav>a:not(.pdf){display:none}.pdf{font-size:13px;padding:10px 12px;gap:8px}
+.hero{display:flex;flex-direction:column;align-items:start;padding:34px 0;gap:26px}
+h1{font-size:min(16vw,87px);line-height:.94}p{font-size:17px}
+.screen{border-radius:14px}.duration,.mono{font-size:11px}
+section{padding:25px 0 36px}.row{margin-bottom:18px}.row .mono{display:none}
+footer{font-size:14px}.caption{margin-top:12px}.bar{font-size:14px;gap:5px}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header id="top">
+<a class="logo" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 30 10 2h8L8 30zm12 0L22 2h8L20 30zm13 0L34 5l10 11z"/></svg>GMV STUDIO</a>
+<nav><a href="#video">Видео</a><a href="#covers">Обложки</a><a class="pdf" href="portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a></nav>
+</header>
+<main>
+<div class="hero">
+<div><div class="mono">Портфолио</div>
+<h1>Даниил<br>Гумеров</h1>
+<p>Видеомонтажёр и моушн-дизайнер</p>
+<button class="cta" data-video="reel"><i class="tri"></i>Смотреть шоурил <span class="duration">00:32</span></button></div>
+<button class="screen" data-video="reel" aria-label="Воспроизвести шоурил"><img src="poster.png" alt=""><span class="disk"><i class="tri"></i></span><span class="meta"><span class="duration">SHOWREEL</span><span class="track"></span><span class="duration">00:32</span></span></button>
+</div>
+<section id="video"><div class="row"><h2>Видео<sup>03</sup></h2><span class="mono">Полные выпуски / YouTube</span></div><div class="grid"></div></section>
+<section id="covers"><div class="row"><h2>Обложки<sup>05</sup></h2><span class="mono">YouTube / 16:9</span></div><div class="grid"></div></section>
+</main>
+<footer><a href="#top">Наверх ↑</a><a class="pdf" href="portfolio.pdf" download="Даниил Гумеров - портфолио.pdf">Скачать PDF ↓</a></footer>
+<dialog aria-labelledby="title"><div class="bar"><strong id="title"></strong><button id="prev" aria-label="Предыдущая обложка">←</button><button id="next" aria-label="Следующая обложка">→</button><button id="close" aria-label="Закрыть">×</button></div><video controls playsinline hidden></video><img alt="" hidden></dialog>
+<script>
+const $=s=>document.querySelector(s), modal=$('dialog'), player=$('video'), picture=$('dialog img');
+const films=[['astra','Astra',13,'10:10'],['fvg','Имбаланс',14,'08:19'],['reverse','Переворот',15,'09:08']];
+const covers=[1,2,3].map(n=>['bitcoin'+n,'Bitcoin',12,'Вариант '+n]).concat(films.slice(1).map(f=>f.slice(0,3)));
+function card([file,name,no,time],i,isFilm){
+ const b=document.createElement('button');
+ b.innerHTML='<span class="thumb"><img loading="lazy" src="'+file+'.png" alt="">'+(isFilm?'<span class="badge duration"><i class="tri"></i>'+time+'</span>':'')+'</span><span class="caption"><span class="num">№'+no+'</span>'+name+'</span><span class="note">'+(isFilm?(no===13?'Кадр из видео':'Обложка выпуска'):(time||'Обложка выпуска'))+'</span>';
+ if(isFilm)b.dataset.video=file;else b.onclick=()=>showCover(i);
+ $(isFilm?'#video .grid':'#covers .grid').append(b)
+}
+films.forEach((f,i)=>card(f,i,true));covers.forEach((f,i)=>card(f,i,false));
+function openModal(name,film){
+ $('#title').textContent=name;player.hidden=!film;picture.hidden=film;
+ $('#prev').hidden=$('#next').hidden=film;
+ if(!modal.open){modal.showModal();$('#close').focus()}
+}
+document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.video,f=films.find(a=>a[0]===id);
+ openModal(f?'№'+f[2]+' · '+f[1]:'Шоурил',true);
+ player.src=''+id+'.mp4';player.play().catch(()=>{});
+});
+let index=0;
+function showCover(i){
+ index=(i+covers.length)%covers.length;
+ const [file,name,no,label]=covers[index];
+ picture.src=''+file+'.png';picture.alt=name+' · '+(label||'Обложка');
+ openModal('№'+no+' · '+picture.alt,false)
+}
+$('#prev').onclick=()=>showCover(index-1);$('#next').onclick=()=>showCover(index+1);
+modal.onkeydown=e=>{if(!picture.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))showCover(index+(e.key==='ArrowRight'?1:-1))};
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclose=()=>{player.pause();player.removeAttribute('src');player.load()};
+</script>
+</html>
