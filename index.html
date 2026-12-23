@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; script-src 'sha256-unnSYcBsaGc+ywlRtxQRLmNgbZBXijKsgMO1s4nDDqU='; style-src 'sha256-4BvvMS6we6MWcgSXg5w0UnaHlUAmk34uH1MDln5+4O8='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; script-src 'sha256-FpWD4VQDLSLDrMXNIvvCvFzlIS1g40n+RTXOQq7gQlI='; style-src 'sha256-trPw2wllBUPgA4vmLmflW3j0vUznUzZZLTI1u3AE5Dw='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -79,10 +79,19 @@ footer{font-size:14px}.caption{margin-top:12px}.bar{font-size:14px;gap:5px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #loading{color:white;text-align:center;padding:24px 0}
+#reels{display:grid;grid-template-columns:1fr 2.1fr;gap:1.6vw}
+#reels .row{align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:16px}
+#reels .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#reels .thumb{aspect-ratio:9/16}
+#reels .caption{font-size:clamp(16px,1.7vw,26px)}
+dialog.portrait{width:min(94vw,max(305px,calc((96dvh - 72px)*.5625)))}
+.portrait video{aspect-ratio:9/16}
+@media(max-width:950px){#reels{display:block}#reels .row{flex-direction:row;align-items:center;justify-content:space-between}}
+@media(max-width:560px){#reels .grid{gap:12px}#reels .caption{margin-top:10px;line-height:1.15}#reels .badge{right:6px;bottom:6px;padding:5px 6px}#reels .note{font-size:12px}}
 </style>
 <header id="top">
 <a class="logo" href="#top"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 30 10 2h8L8 30zm12 0L22 2h8L20 30zm13 0L34 5l10 11z"/></svg>GMV STUDIO</a>
-<nav><a href="#video">Видео</a><a href="#covers">Обложки</a><a class="pdf" href="portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a></nav>
+<nav><a href="#video">Видео</a><a href="#reels">Reels</a><a href="#covers">Обложки</a><a class="pdf" href="portfolio.pdf" target="_blank" rel="noopener">Портфолио PDF <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a></nav>
 </header>
 <main>
 <div class="hero">
@@ -93,6 +102,7 @@ footer{font-size:14px}.caption{margin-top:12px}.bar{font-size:14px;gap:5px}
 <button class="screen" data-video="reel" aria-label="Воспроизвести шоурил"><img src="poster.png" alt=""><span class="disk"><i class="tri"></i></span><span class="meta"><span class="duration">SHOWREEL</span><span class="track"></span><span class="duration">00:32</span></span></button>
 </div>
 <section id="video"><div class="row"><h2>Видео<sup>03</sup></h2><span class="mono">Полные выпуски / YouTube</span></div><div class="grid"></div></section>
+<section id="reels"><div class="row"><h2>Reels<sup>02</sup></h2><span class="mono">Вертикальные видео / 9:16</span></div><div class="grid"><button data-video="termy"><span class="thumb"><img loading="lazy" src="termy.png" alt=""><span class="badge duration"><i class="tri"></i>00:43</span></span><span class="caption">Время для двоих</span><span class="note">Ель Термы &amp; SPA</span></button><button data-video="elka"><span class="thumb"><img loading="lazy" src="elka.png" alt=""><span class="badge duration"><i class="tri"></i>00:43</span></span><span class="caption">У какой ёлки?</span><span class="note">Ель</span></button></div></section>
 <section id="covers"><div class="row"><h2>Обложки<sup>05</sup></h2><span class="mono">YouTube / 16:9</span></div><div class="grid"></div></section>
 </main>
 <footer><a href="#top">Наверх ↑</a><a class="pdf" href="portfolio.pdf" download="Даниил Гумеров - портфолио.pdf">Скачать PDF ↓</a></footer>
@@ -124,10 +134,12 @@ function releaseVideo(){
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=async()=>{
  releaseVideo();
  const id=b.dataset.video,f=films.find(a=>a[0]===id);
- openModal(f?'№'+f[2]+' · '+f[1]:'Шоурил',true);
+ const vertical=b.closest('#reels')!==null;
+ modal.classList.toggle('portrait',vertical);
+ openModal(vertical?b.querySelector('.caption').textContent:f?'№'+f[2]+' · '+f[1]:'Шоурил',true);
  const current=new AbortController();controller=current;
  try {
-  if(id==='reel')player.src='reel.mp4';
+  if(id==='reel'||vertical)player.src=id+'.mp4';
   else {
    loading.hidden=false;loading.textContent='Загрузка видео…';player.hidden=true;
    const parts=await Promise.all([0,1].map(async i=>{
@@ -157,6 +169,6 @@ $('#prev').onclick=()=>showCover(index-1);$('#next').onclick=()=>showCover(index
 modal.onkeydown=e=>{if(!picture.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))showCover(index+(e.key==='ArrowRight'?1:-1))};
 $('#close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
-modal.onclose=releaseVideo;
+modal.onclose=()=>{releaseVideo();modal.classList.remove('portrait')};
 </script>
 </html>
